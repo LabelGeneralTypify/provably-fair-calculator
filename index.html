@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provably Fair Calculator: Dice, Limbo, Crash, Plinko, Mines</title>
+<meta name="description" content="Provably fair calculator that recomputes dice, limbo, crash, plinko and mines results from your server seed, client seed and nonce, locally in the browser.">
+<link rel="canonical" href="https://labelgeneraltypify.github.io/provably-fair-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Provably Fair Calculator: Dice, Limbo, Crash, Plinko, Mines">
+<meta property="og:description" content="Recompute a settled bet from the revealed server seed, your client seed and the nonce. Runs on Web Crypto, sends nothing.">
+<meta property="og:url" content="https://labelgeneraltypify.github.io/provably-fair-calculator/">
+<meta property="og:image" content="https://labelgeneraltypify.github.io/provably-fair-calculator/assets/banner.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Provably Fair Calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any modern browser",
+  "url": "https://labelgeneraltypify.github.io/provably-fair-calculator/",
+  "description": "Recomputes dice, limbo, crash, plinko and mines results from a server seed, client seed and nonce with HMAC-SHA256 in the browser.",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "2026-12-09"
+}
+</script>
+<style>
+  :root { --bg: #0B1426; --panel: #111d35; --line: #22314f; --text: #e6ecf5; --muted: #9fb0c8; --cyan: #00E5FF; --violet: #8B5CF6; --bad: #ff7a8a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .topline { border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); padding: 8px 0; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 10px; }
+  h2 { font-size: 20px; margin: 34px 0 10px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--cyan); }
+  code, pre, input, select { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 14px; color: var(--muted); }
+  label.wide { grid-column: 1 / -1; }
+  input, select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; font-size: 14px; width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+  .actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
+  button { background: var(--cyan); color: #04101c; border: 0; border-radius: 6px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--text); border: 1px solid var(--violet); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  td.res { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+  .status { padding: 10px 12px; border-left: 3px solid var(--violet); background: var(--panel); margin: 14px 0; font-size: 14px; }
+  .status.ok { border-color: var(--cyan); }
+  .status.bad { border-color: var(--bad); }
+  .hint { font-size: 13px; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 18px 0 30px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { form { grid-template-columns: 1fr; } h1 { font-size: 25px; } }
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap">18+ · Gambling involves risk. Play responsibly.</div></div>
+<main class="wrap">
+  <h1>Provably Fair Calculator</h1>
+  <p>Paste the revealed server seed, your client seed and the nonce of a settled bet. The page recomputes the dice roll, limbo and crash multipliers, the plinko path and the mines layout with HMAC-SHA256, on your device, and sends nothing anywhere.</p>
+  <p class="hint">The formulas are a widespread default, not every casino's. If the site you play on publishes a different message layout or mapping, change the template below or compare its formula with the one listed under the results.</p>
+
+  <form id="calc" autocomplete="off">
+    <label class="wide">Server seed, revealed after rotation
+      <input id="server" value="demo-games-server-seed" spellcheck="false">
+    </label>
+    <label class="wide">Hashed server seed you saved before betting (optional)
+      <input id="hashed" value="392454757e38b001fa5c24101842f4825334f4459d4190d97b6c1a9648d05f7b" spellcheck="false">
+    </label>
+    <label>Client seed
+      <input id="client" value="demo-games-client-seed" spellcheck="false">
+    </label>
+    <label>Nonce
+      <input id="nonce" type="number" min="0" step="1" value="0">
+    </label>
+    <label>Message template
+      <input id="template" value="{client}:{nonce}:{round}" spellcheck="false">
+    </label>
+    <label>Read the server seed as
+      <select id="encoding"><option value="text">Text (UTF-8), as printed</option><option value="hex">Hex bytes</option></select>
+    </label>
+    <label>House edge, % (limbo and crash)
+      <input id="edge" type="number" min="0" max="99" step="0.01" value="1">
+    </label>
+    <label>Plinko rows
+      <select id="rows"></select>
+    </label>
+    <label>Mines on 25 tiles
+      <input id="mines" type="number" min="1" max="24" step="1" value="3">
+    </label>
+    <div class="actions">
+      <button type="submit">Calculate</button>
+      <button type="button" class="secondary" id="selftest">Run test vectors</button>
+    </div>
+  </form>
+
+  <div id="commit" class="status" aria-live="polite">The fields hold invented demo seeds, not a real bet.</div>
+  <table aria-live="polite">
+    <thead><tr><th>Game</th><th>Result</th><th>Formula</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+
+  <h2>Crash from a hash chain</h2>
+  <p>Multiplayer crash games often draw every round from a SHA-256 chain instead of your seeds. Paste the round's revealed hash, and the hash of the round before it if you want to check the link.</p>
+  <form id="chain" autocomplete="off">
+    <label class="wide">Game hash of the round
+      <input id="gamehash" value="7549492ee484279d57a403452a202f030733bbb764613bbf868951096618c466" spellcheck="false">
+    </label>
+    <label class="wide">Hash of the previous round, or the published end of the chain (optional)
+      <input id="prevhash" value="d0f13c2211e770003015f3751eac3d3bbd15bfe669b0b7165210c1183d576e1f" spellcheck="false">
+    </label>
+    <div class="actions"><button type="submit">Check round</button></div>
+  </form>
+  <div id="chainout" class="status" aria-live="polite">Demo chain from the secret "not-a-real-round". Press Check round.</div>
+
+  <h2>What a match tells you</h2>
+  <p>A matching commitment means the server seed was fixed before your bet. A matching result means your bet followed the formula. Neither changes the price of the game: with a 1% edge, limbo and crash return at most 0.99 per 1 staked at any target, and no verified result turns that around.</p>
+  <p class="hint">Source code, test vectors and the Python cross-check are in the <a href="https://github.com/LabelGeneralTypify/provably-fair-calculator">repository</a>.</p>
+</main>
+<footer><div class="wrap">
+  <p>18+. Gambling involves risk. If it stops being fun, <a href="https://gamblingtherapy.org/">Gambling Therapy</a> offers free support.</p>
+  <p>Updated 9 December 2026. MIT licence.</p>
+</div></footer>
+<script src="pf.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = $("rows");
+  for (var r = 8; r <= 16; r++) rows.add(new Option(r + " rows", r, r === 8, r === 8));
+
+  function row(game, result, formula) {
+    var tr = document.createElement("tr");
+    [game, result, formula].forEach(function (text, i) {
+      var td = document.createElement("td");
+      td.textContent = text;
+      if (i === 1) td.className = "res";
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function status(el, text, kind) {
+    el.textContent = text;
+    el.className = "status" + (kind ? " " + kind : "");
+  }
+
+  async function calculate() {
+    var out = $("results"), commit = $("commit");
+    out.textContent = "";
+    var server = $("server").value, client = $("client").value;
+    var nonce = Number($("nonce").value), edge = Number($("edge").value);
+    var nRows = Number(rows.value), nMines = Number($("mines").value);
+    var opts = { template: $("template").value, seedEncoding: $("encoding").value, houseEdge: edge };
+    try {
+      if (!Number.isInteger(nonce) || nonce < 0) throw new Error("The nonce must be a whole number, 0 or more.");
+      var commitment = await PF.sha256Hex(server, opts.seedEncoding);
+      var saved = $("hashed").value.trim().toLowerCase();
+      if (!saved) status(commit, "SHA-256 of the server seed: " + commitment + ". Add the hash you saved to compare.");
+      else if (saved === commitment) status(commit, "Commitment matches: SHA-256 of the revealed seed is " + commitment + ".", "ok");
+      else status(commit, "Commitment does not match. SHA-256 of the revealed seed is " + commitment + ". Check for spaces, the seed pair and text or hex reading first.", "bad");
+
+      var first = (await PF.floats(server, client, nonce, 1, opts))[0];
+      var dice = await PF.dice(server, client, nonce, opts);
+      var limbo = await PF.limbo(server, client, nonce, opts);
+      var crash = await PF.crash(server, client, nonce, opts);
+      var plinko = await PF.plinko(server, client, nonce, nRows, opts);
+      var mines = await PF.mines(server, client, nonce, nMines, opts);
+      var k = (100 - edge) / 100;
+      out.appendChild(row("First float", String(first), "first 4 bytes of the digest / 2^32"));
+      out.appendChild(row("Dice", dice.text, "floor(float × 10001) / 100"));
+      out.appendChild(row("Limbo", limbo.text, "floor(" + k + " / float × 100) / 100, at least 1.00"));
+      out.appendChild(row("Crash", crash.text, "52 bits X of the round-0 digest, floor(" + (100 - edge) + " / (1 − X)) / 100"));
+      out.appendChild(row("Plinko", plinko.path + ", slot " + plinko.slot + " of 0–" + nRows, "floor(float × 2) per row, 0 left, 1 right"));
+      out.appendChild(row("Mines", mines.mines.join(", "), "floor(float × tiles left), drawn without repeats, tiles 1–25"));
+      out.appendChild(row("Digest, round 0", crash.hash, "HMAC-SHA256(server seed, " + PF.buildMessage(opts.template, client, nonce, 0) + ")"));
+    } catch (e) {
+      status(commit, e.message, "bad");
+    }
+  }
+
+  async function checkChain() {
+    var el = $("chainout");
+    try {
+      var hash = $("gamehash").value.trim(), prev = $("prevhash").value.trim();
+      var res = PF.crashFromHash(hash, Number($("edge").value));
+      var text = "Crash point " + res.text + " at a " + Number($("edge").value) + "% edge.";
+      if (!prev) return status(el, text);
+      var ok = await PF.chainLinkOk(hash, prev);
+      status(el, text + (ok ? " SHA-256 of this hash equals the previous one, so the link holds." : " SHA-256 of this hash does not equal the previous one. Check the order and whether the game hashes hex text instead of raw bytes."), ok ? "ok" : "bad");
+    } catch (e) {
+      status(el, e.message, "bad");
+    }
+  }
+
+  async function selfTest() {
+    var commit = $("commit");
+    try {
+      var V = await (await fetch("vectors.json")).json();
+      var pass = 0, total = 0;
+      function eq(a, b) { total++; if (JSON.stringify(a) === JSON.stringify(b)) pass++; }
+      for (var i = 0; i < V.rfc4231.length; i++) {
+        var t = V.rfc4231[i];
+        eq(PF.toHex(await PF.hmacSha256(PF.fromHex(t.keyHex), PF.fromHex(t.dataHex))), t.hmacSha256);
+      }
+      for (var j = 0; j < V.bets.length; j++) {
+        var b = V.bets[j];
+        eq((await PF.dice(b.serverSeed, b.clientSeed, b.nonce)).text, b.dice);
+        eq((await PF.limbo(b.serverSeed, b.clientSeed, b.nonce)).text, b.limbo + "x");
+        eq((await PF.crash(b.serverSeed, b.clientSeed, b.nonce)).text, b.crash + "x");
+        var p = await PF.plinko(b.serverSeed, b.clientSeed, b.nonce, 16);
+        eq({ path: p.path, slot: p.slot }, b.plinko16);
+        eq((await PF.mines(b.serverSeed, b.clientSeed, b.nonce, 3)).mines, b.mines3.sorted);
+      }
+      V.crashChain.rounds.forEach(function (r) { eq(PF.crashFromHash(r.hash).text, r.crash + "x"); });
+      status(commit, pass + " of " + total + " test vectors passed in this browser.", pass === total ? "ok" : "bad");
+    } catch (e) {
+      status(commit, "Could not load vectors.json: " + e.message + ". Serve the folder over http rather than opening the file directly.", "bad");
+    }
+  }
+
+  $("calc").addEventListener("submit", function (e) { e.preventDefault(); calculate(); });
+  $("chain").addEventListener("submit", function (e) { e.preventDefault(); checkChain(); });
+  $("selftest").addEventListener("click", selfTest);
+  if (!window.crypto || !window.crypto.subtle) status($("commit"), "This browser blocks Web Crypto here. Open the page over https or from localhost.", "bad");
+  else calculate();
+})();
+</script>
+</body>
+</html>

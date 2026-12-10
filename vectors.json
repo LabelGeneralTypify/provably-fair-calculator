@@ -1,0 +1,771 @@
+{
+  "scheme": "HMAC-SHA256(key = server seed, message = clientSeed:nonce:round), 4 bytes per number, float = n / 2^32",
+  "houseEdgeDefault": "1% unless the field name ends in Edge3 (3%)",
+  "rfc4231": [
+    {
+      "case": 1,
+      "keyHex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "dataHex": "4869205468657265",
+      "hmacSha256": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7"
+    },
+    {
+      "case": 2,
+      "keyHex": "4a656665",
+      "dataHex": "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+      "hmacSha256": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+    }
+  ],
+  "templates": [
+    {
+      "serverSeed": "demo-server-seed-not-a-real-bet",
+      "clientSeed": "demo-client-seed",
+      "nonce": 0,
+      "template": "{client}:{nonce}",
+      "digest": "2f63ac508949dc1d1711750e9cf7f03d7536461216fa291ed33ecd3c612dc409",
+      "firstInt": 795061328
+    },
+    {
+      "serverSeed": "demo-server-seed-not-a-real-bet",
+      "clientSeed": "demo-client-seed",
+      "nonce": 0,
+      "template": "{client}:{nonce}:{round}",
+      "digest": "afd1a23c405c1b038d10423d5e2845eb9417963095ef2d8c27306e2fe2513bfe",
+      "firstInt": 2949751356
+    },
+    {
+      "serverSeed": "demo-server-seed-not-a-real-bet",
+      "clientSeed": "demo-client-seed",
+      "nonce": 0,
+      "template": "{nonce}:{client}",
+      "digest": "49ba3bb5b6512241025dfa4e79f77c5f37672fa038a5a9a9a48527925cf6fb0b",
+      "firstInt": 1236941749
+    },
+    {
+      "serverSeed": "demo-server-seed-not-a-real-bet",
+      "clientSeed": "demo-client-seed",
+      "nonce": 0,
+      "template": "{client}-{nonce}",
+      "digest": "e1b68804e3a49d388a00cc9884eafbe37cb506e5091dee7db0fb292dbd05a97f",
+      "firstInt": 3786835972
+    }
+  ],
+  "bets": [
+    {
+      "serverSeed": "demo-games-server-seed",
+      "clientSeed": "demo-games-client-seed",
+      "nonce": 0,
+      "commitment": "392454757e38b001fa5c24101842f4825334f4459d4190d97b6c1a9648d05f7b",
+      "digestRound0": "099ea2af537c41e683f08475fc9432e00c733ab496a81e86eed5599edc07b1a6",
+      "firstInt": 161391279,
+      "dice": "3.75",
+      "limbo": "26.34",
+      "limboEdge3": "25.81",
+      "crash": "1.02",
+      "crashEdge3": "1.00",
+      "plinko8": {
+        "path": "LLRRLRRR",
+        "slot": 5
+      },
+      "plinko16": {
+        "path": "LLRRLRRRRRRRRLRR",
+        "slot": 12
+      },
+      "mines3": {
+        "order": [
+          1,
+          9,
+          14
+        ],
+        "sorted": [
+          1,
+          9,
+          14
+        ]
+      },
+      "mines24": {
+        "order": [
+          1,
+          9,
+          14,
+          25,
+          3,
+          16,
+          23,
+          21,
+          13,
+          15,
+          12,
+          24,
+          18,
+          8,
+          22,
+          11,
+          10,
+          4,
+          2,
+          17,
+          6,
+          19,
+          5,
+          7
+        ],
+        "sorted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "serverSeed": "demo-games-server-seed",
+      "clientSeed": "demo-games-client-seed",
+      "nonce": 1,
+      "commitment": "392454757e38b001fa5c24101842f4825334f4459d4190d97b6c1a9648d05f7b",
+      "digestRound0": "3acfda5e9fbc046107c6450b2e7b770894599836ba840550bf3ac2cad8698582",
+      "firstInt": 986700382,
+      "dice": "22.97",
+      "limbo": "4.30",
+      "limboEdge3": "4.22",
+      "crash": "1.28",
+      "crashEdge3": "1.25",
+      "plinko8": {
+        "path": "LRLLRRRR",
+        "slot": 5
+      },
+      "plinko16": {
+        "path": "LRLLRRRRLRRRLRRL",
+        "slot": 10
+      },
+      "mines3": {
+        "order": [
+          6,
+          16,
+          1
+        ],
+        "sorted": [
+          1,
+          6,
+          16
+        ]
+      },
+      "mines24": {
+        "order": [
+          6,
+          16,
+          1,
+          5,
+          17,
+          20,
+          21,
+          23,
+          7,
+          19,
+          13,
+          24,
+          8,
+          18,
+          15,
+          3,
+          2,
+          14,
+          11,
+          9,
+          22,
+          10,
+          4,
+          25
+        ],
+        "sorted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "serverSeed": "demo-games-server-seed",
+      "clientSeed": "demo-games-client-seed",
+      "nonce": 2,
+      "commitment": "392454757e38b001fa5c24101842f4825334f4459d4190d97b6c1a9648d05f7b",
+      "digestRound0": "670f0171b99be2ddea4683f5e4a0bd66f7e19b9e63a3b35c8ef7913488c814d3",
+      "firstInt": 1729036657,
+      "dice": "40.26",
+      "limbo": "2.45",
+      "limboEdge3": "2.40",
+      "crash": "1.65",
+      "crashEdge3": "1.62",
+      "plinko8": {
+        "path": "LRRRRLRR",
+        "slot": 6
+      },
+      "plinko16": {
+        "path": "LRRRRLRRLLRRLRRL",
+        "slot": 10
+      },
+      "mines3": {
+        "order": [
+          11,
+          19,
+          24
+        ],
+        "sorted": [
+          11,
+          19,
+          24
+        ]
+      },
+      "mines24": {
+        "order": [
+          11,
+          19,
+          24,
+          22,
+          25,
+          8,
+          13,
+          12,
+          5,
+          1,
+          16,
+          18,
+          4,
+          15,
+          14,
+          2,
+          9,
+          20,
+          3,
+          10,
+          6,
+          21,
+          17,
+          23
+        ],
+        "sorted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "serverSeed": "demo-games-server-seed",
+      "clientSeed": "demo-games-client-seed",
+      "nonce": 41,
+      "commitment": "392454757e38b001fa5c24101842f4825334f4459d4190d97b6c1a9648d05f7b",
+      "digestRound0": "e3665f29aa0f9a7d37d8234b8ff079b67fc6c7390dc8381f30d6d92b6d73d1cd",
+      "firstInt": 3815137065,
+      "dice": "88.83",
+      "limbo": "1.11",
+      "limboEdge3": "1.09",
+      "crash": "8.86",
+      "crashEdge3": "8.68",
+      "plinko8": {
+        "path": "RRLRLLLL",
+        "slot": 3
+      },
+      "plinko16": {
+        "path": "RRLRLLLLRLLRRLRR",
+        "slot": 8
+      },
+      "mines3": {
+        "order": [
+          23,
+          16,
+          6
+        ],
+        "sorted": [
+          6,
+          16,
+          23
+        ]
+      },
+      "mines24": {
+        "order": [
+          23,
+          16,
+          6,
+          14,
+          12,
+          2,
+          5,
+          11,
+          20,
+          3,
+          4,
+          17,
+          24,
+          10,
+          18,
+          21,
+          8,
+          7,
+          19,
+          22,
+          9,
+          13,
+          25,
+          15
+        ],
+        "sorted": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "serverSeed": "calculator-demo-server-7f3a",
+      "clientSeed": "my-own-client-seed",
+      "nonce": 0,
+      "commitment": "418ace99ee3c9bc4486c1de2cb650635a86e690b35911d550ea5f03c5b58871e",
+      "digestRound0": "412a151151d825f82cddb5cafd2f3d48591925e96700c5c573fea8ee8cfb03df",
+      "firstInt": 1093276945,
+      "dice": "25.45",
+      "limbo": "3.88",
+      "limboEdge3": "3.81",
+      "crash": "1.32",
+      "crashEdge3": "1.30",
+      "plinko8": {
+        "path": "LLLRLLLR",
+        "slot": 2
+      },
+      "plinko16": {
+        "path": "LLLRLLLRRLRRRRRL",
+        "slot": 8
+      },
+      "mines3": {
+        "order": [
+          7,
+          9,
+          5
+        ],
+        "sorted": [
+          5,
+          7,
+          9
+        ]
+      },
+      "mines24": {
+        "order": [
+          7,
+          9,
+          5,
+          25,
+          11,
+          13,
+          14,
+          16,
+          23,
+          6,
+          15,
+          20,
+          24,
+          17,
+          22,
+          2,
+          8,
+          19,
+          1,
+          4,
+          21,
+          3,
+          18,
+          10
+        ],
+        "sorted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "serverSeed": "calculator-demo-server-7f3a",
+      "clientSeed": "my-own-client-seed",
+      "nonce": 1,
+      "commitment": "418ace99ee3c9bc4486c1de2cb650635a86e690b35911d550ea5f03c5b58871e",
+      "digestRound0": "a21b918020015dda659dd1bfad87cb6821e8db8c41be343482c8422cd864189b",
+      "firstInt": 2719715712,
+      "dice": "63.32",
+      "limbo": "1.56",
+      "limboEdge3": "1.53",
+      "crash": "2.69",
+      "crashEdge3": "2.64",
+      "plinko8": {
+        "path": "RLLRLLRR",
+        "slot": 4
+      },
+      "plinko16": {
+        "path": "RLLRLLRRLLLLLLRR",
+        "slot": 6
+      },
+      "mines3": {
+        "order": [
+          16,
+          4,
+          11
+        ],
+        "sorted": [
+          4,
+          11,
+          16
+        ]
+      },
+      "mines24": {
+        "order": [
+          16,
+          4,
+          11,
+          18,
+          3,
+          8,
+          14,
+          23,
+          10,
+          2,
+          5,
+          13,
+          1,
+          7,
+          24,
+          22,
+          17,
+          15,
+          20,
+          25,
+          19,
+          21,
+          6,
+          12
+        ],
+        "sorted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "serverSeed": "calculator-demo-server-7f3a",
+      "clientSeed": "my-own-client-seed",
+      "nonce": 2,
+      "commitment": "418ace99ee3c9bc4486c1de2cb650635a86e690b35911d550ea5f03c5b58871e",
+      "digestRound0": "f695ca84abbdfa2c6061e45e30d0e1f874808c93622141f00d6a2ae5db0ce97f",
+      "firstInt": 4137011844,
+      "dice": "96.33",
+      "limbo": "1.02",
+      "limboEdge3": "1.00",
+      "crash": "26.91",
+      "crashEdge3": "26.37",
+      "plinko8": {
+        "path": "RRLLLLLR",
+        "slot": 3
+      },
+      "plinko16": {
+        "path": "RRLLLLLRRLRRLLRR",
+        "slot": 8
+      },
+      "mines3": {
+        "order": [
+          25,
+          17,
+          9
+        ],
+        "sorted": [
+          9,
+          17,
+          25
+        ]
+      },
+      "mines24": {
+        "order": [
+          25,
+          17,
+          9,
+          5,
+          12,
+          10,
+          1,
+          22,
+          24,
+          2,
+          20,
+          23,
+          4,
+          3,
+          21,
+          14,
+          11,
+          16,
+          7,
+          13,
+          19,
+          18,
+          6,
+          15
+        ],
+        "sorted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      }
+    },
+    {
+      "serverSeed": "calculator-demo-server-7f3a",
+      "clientSeed": "my-own-client-seed",
+      "nonce": 41,
+      "commitment": "418ace99ee3c9bc4486c1de2cb650635a86e690b35911d550ea5f03c5b58871e",
+      "digestRound0": "82e6d07518e97d4d1f56782d23cf55f0325af43f06a5242ab6510ef329491bcd",
+      "firstInt": 2196164725,
+      "dice": "51.13",
+      "limbo": "1.93",
+      "limboEdge3": "1.89",
+      "crash": "2.02",
+      "crashEdge3": "1.98",
+      "plinko8": {
+        "path": "RLLLLLRL",
+        "slot": 2
+      },
+      "plinko16": {
+        "path": "RLLLLLRLRRRLLLRL",
+        "slot": 6
+      },
+      "mines3": {
+        "order": [
+          13,
+          3,
+          4
+        ],
+        "sorted": [
+          3,
+          4,
+          13
+        ]
+      },
+      "mines24": {
+        "order": [
+          13,
+          3,
+          4,
+          6,
+          8,
+          1,
+          20,
+          7,
+          18,
+          21,
+          15,
+          10,
+          12,
+          5,
+          19,
+          14,
+          11,
+          22,
+          16,
+          23,
+          9,
+          17,
+          25,
+          2
+        ],
+        "sorted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25
+        ]
+      }
+    }
+  ],
+  "crashChain": {
+    "secret": "not-a-real-round",
+    "published": "d0f13c2211e770003015f3751eac3d3bbd15bfe669b0b7165210c1183d576e1f",
+    "rounds": [
+      {
+        "round": 1,
+        "hash": "7549492ee484279d57a403452a202f030733bbb764613bbf868951096618c466",
+        "crash": "1.82"
+      },
+      {
+        "round": 2,
+        "hash": "ea15f9a2abf84bc2023c3b548337cbdfe349db5c87f2a2acf82ef9a76d648bd9",
+        "crash": "11.56"
+      },
+      {
+        "round": 3,
+        "hash": "cee206158b69ec83ea21a332a8592df147a390ea5a10da9490c89c4130c75075",
+        "crash": "5.15"
+      }
+    ]
+  }
+}

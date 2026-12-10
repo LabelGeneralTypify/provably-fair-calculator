@@ -1,0 +1,10 @@
+{
+  "name": "provably-fair-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Provably fair calculator for dice, limbo, crash, plinko and mines on Web Crypto.",
+  "main": "pf.js",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/vectors.test.js" }
+}
